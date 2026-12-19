@@ -115,6 +115,8 @@
     zsh # ineed
     git # ineed
     curl # ineed
+    openssl # ineed
+    wtype # ineed
     neovim # ineed
     hyprlock # ineed
     hyprcursor # ineed
@@ -167,7 +169,39 @@
     dmidecode # ineed to read information about your system's hardware from the BIOS
     wireguard-tools # ineed for vpn
     remmina # ineed for rdp
+    gh # ineed for github cli
+    go # ineed for golang
   ];
+
+  # Tailscale + only trust Tailscale traffic (keeps ports closed on LAN/public)
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+  # Terminal fallback over Tailscale
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = true; # consider disabling after adding SSH keys
+      PermitRootLogin = "no";
+    };
+  };
+
+  # Intel VA-API hardware encoding for smooth streaming (Ice Lake)
+  hardware.graphics.extraPackages = with pkgs; [
+    intel-media-driver
+  ];
+
+  # Sunshine (pairs with Moonlight on your work laptop)
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true; # required for KMS/Wayland capture
+    openFirewall = false; # accessible over tailscale0 only
+  };
+
+  # Keep laptop awake when lid is closed (optional)
+  services.logind.lidSwitch = "ignore";
+  services.logind.lidSwitchExternalPower = "ignore";
 
   # enable tlp for power management
   services.tlp = {
@@ -241,6 +275,17 @@
     };
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc
+    zlib
+    openssl
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
