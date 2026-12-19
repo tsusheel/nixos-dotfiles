@@ -134,6 +134,9 @@
     options = "--delete-older-than 14d";
   };
 
+  # Allow running unpatched dynamically linked binaries (e.g. agy)
+  programs.nix-ld.enable = true;
+
   # System packages
   environment.systemPackages = with pkgs; [
     # Desktop & Wayland
