@@ -1,4 +1,4 @@
-@theme "/nix/store/khcyqdjaa8kl0rhmpd83azz62vjkvngr-rofi-1.7.9+wayland1/share/rofi/themes/android_notification.rasi"
+@theme "android_notification"
 
 * {
     bg0:    #2E3440F2;

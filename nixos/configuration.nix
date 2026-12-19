@@ -14,7 +14,6 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelModules = [ "i2c-dev" ];
 
   networking.hostName = "nixos"; # Define your hostname.
 
@@ -63,19 +62,12 @@
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
-  users.groups.i2c = { };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.sushi = {
     isNormalUser = true;
     description = "Sushil Thakur";
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" "disk" "storage" "i2c" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "audio" "disk" "storage" ];
   };
-
-  # Allow ddcutil to run without sudo
-  services.udev.extraRules = ''
-    KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
-  '';
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -83,16 +75,13 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    vim # ineed
     wget # ineed
     waybar # ineed
     alacritty # ineed
     rofi-wayland # ineed for menu
     swww # ineed for wallpapers
     networkmanagerapplet # ineed for wifi
-    gammastep # ineed for adjusting brightness temp
     brightnessctl # ineed for adjusting brightness
-    ddcutil # ineed for adjusting monitor brightness
     pavucontrol # ineed for audio input output
     alsa-utils # ineed for audio input output
     wl-clipboard
@@ -100,14 +89,10 @@
     brave # ineed
     git # ineed
     curl # ineed
-    openssl # ineed
-    wtype # ineed
     neovim # ineed
     hyprlock # ineed
-    hyprcursor # ineed
     hyprshot # ineed
     capitaine-cursors # ineed
-    chromium # ineed
     nautilus # ineed
     hyprpolkitagent # ineed for nautilus
     gnome-themes-extra # ineed for themes
@@ -124,17 +109,11 @@
     gcc # ineed for nvim config and could be used even elsewhere
     unzip # ineed for nvim config
     gnumake # ineed for nvim config
-    cmake # ineed for nvim config
-    pkg-config # ineed for nvim config
-    libtool # ineed for nvim config
-    autoconf # ineed for nvim config
-    automake # ineed for nvim config
     lua-language-server # ineed for nvim lua config
     ripgrep # ineed for nvim config
     fd # ineed for nvim config
     webcamoid # ineed for web cam
-    obsidian # ineed for note taking
-    nodejs_22 # ineed for development
+    nodejs_24 # ineed for development
     direnv # ineed for flake env setup
     nix-direnv # ineed for flake env setup
     inetutils # ineed for telnet
@@ -142,10 +121,10 @@
     postman # ineed for postman
     dbeaver-bin # ineed for database client
     python3 # ineed for python
-    python313Packages.jupyterlab # ineed for jupyter notebook
-    python313Packages.ipykernel # ineed to run python in jupyter notebook
-    python313Packages.pip # ineed for python packages
-    texliveFull # ineed for LaTeX
+    python3Packages.jupyterlab # ineed for jupyter notebook
+    python3Packages.ipykernel # ineed to run python in jupyter notebook
+    python3Packages.pip # ineed for python packages
+    texlive.combined.scheme-medium # ineed for LaTeX
     vscodium # ineed for open source vs code without telemetry (for LaTeX Workshop extension)
     libreoffice # ineed for office suite
     dmidecode # ineed to read information about your system's hardware from the BIOS
@@ -167,15 +146,6 @@
       PermitRootLogin = "no";
     };
   };
-
-  # Intel VA-API hardware encoding for smooth streaming (Ice Lake)
-  hardware.graphics.extraPackages = with pkgs; [
-    intel-media-driver
-  ];
-
-  # Keep laptop awake when lid is closed (optional)
-  services.logind.lidSwitch = "ignore";
-  services.logind.lidSwitchExternalPower = "ignore";
 
   # enable tlp for power management
   services.tlp = {
@@ -231,32 +201,6 @@
   services.blueman.enable = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # auto-cpufreq for power management and power saving
-  services.auto-cpufreq.enable = true;
-
-  services.auto-cpufreq.settings = {
-    battery = {
-      governor = "powersave";
-      turbo = "never";
-    };
-    charger = {
-      governor = "performance";
-      turbo = "auto";
-    };
-  };
-
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-  };
-
-  programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [
-    stdenv.cc.cc
-    zlib
-    openssl
-  ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
