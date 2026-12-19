@@ -1,6 +1,6 @@
 # nixos-dotfiles
 
-Personal **NixOS + Home Manager** flake configuration (`nixos-25.05`) using **Hyprland**, **Waybar**, **Alacritty**, **Rofi**, **SwayNC**, and **Neovim**.
+Personal **NixOS + Home Manager** flake configuration (`nixos-25.05`) using **Hyprland**, **Waybar**, **Ghostty**, **Rofi**, **SwayNC**, and **Neovim**.
 
 ## Repository Structure
 
@@ -13,7 +13,7 @@ nixos-dotfiles/
 │   ├── configuration.nix      # System packages, services, desktop, power, networking
 │   └── hardware-configuration.nix
 ├── config/                    # Out-of-store symlinked into ~/.config/
-│   ├── alacritty/
+│   ├── ghostty/
 │   ├── hypr/                  # Hyprland, hypridle, hyprlock, change-wallpaper.sh
 │   ├── imv/
 │   ├── nvim/                  # Kickstart-based Neovim config + lazy-lock.json
@@ -129,7 +129,7 @@ mkdir -p ~/Pictures/Screenshots
 
 | Shortcut | Action |
 | --- | --- |
-| `Super + Enter` | Open Alacritty |
+| `Super + Enter` | Open Ghostty |
 | `Super + B` | Open Brave |
 | `Super + Y` / `Super + X` | Open YouTube / X (Brave app window) |
 | `Super + E` | Open Nautilus |

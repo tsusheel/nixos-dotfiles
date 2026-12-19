@@ -37,7 +37,7 @@ in
   # and tools that write into these directories (e.g. wallpaper script, lazy.nvim)
   # keep working normally.
   xdg.configFile = {
-    alacritty.source = link "config/alacritty";
+    ghostty.source = link "config/ghostty";
     hypr.source = link "config/hypr";
     imv.source = link "config/imv";
     nvim.source = link "config/nvim";

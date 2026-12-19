@@ -77,7 +77,8 @@
   environment.systemPackages = with pkgs; [
     wget # ineed
     waybar # ineed
-    alacritty # ineed
+    ghostty # terminal
+    lazygit # git TUI
     rofi-wayland # ineed for menu
     swww # ineed for wallpapers
     networkmanagerapplet # ineed for wifi
