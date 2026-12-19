@@ -17,11 +17,6 @@
   boot.kernelModules = [ "i2c-dev" ];
 
   networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -57,7 +52,6 @@
   # Enable Hyprland
   services.xserver.enable = true;
   programs.hyprland.enable = true;
-  services.libinput.enable = true;
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.theme = "elarun";
   services.displayManager.defaultSession = "hyprland";
@@ -68,7 +62,6 @@
   # Enabling for nautilus
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-  services.dbus.enable = true; # ineed for nautilus
 
   users.groups.i2c = { };
 
@@ -77,7 +70,6 @@
     isNormalUser = true;
     description = "Sushil Thakur";
     extraGroups = [ "networkmanager" "wheel" "video" "audio" "disk" "storage" "i2c" ];
-    packages = with pkgs; [];
   };
 
   # Allow ddcutil to run without sudo
@@ -93,13 +85,11 @@
   environment.systemPackages = with pkgs; [
     vim # ineed
     wget # ineed
-    hyprland # ineed
     waybar # ineed
     alacritty # ineed
     rofi-wayland # ineed for menu
     swww # ineed for wallpapers
     networkmanagerapplet # ineed for wifi
-    blueman # ineed for bluetooth
     gammastep # ineed for adjusting brightness temp
     brightnessctl # ineed for adjusting brightness
     ddcutil # ineed for adjusting monitor brightness
@@ -107,12 +97,7 @@
     alsa-utils # ineed for audio input output
     wl-clipboard
     xdg-utils
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
-    bluez # ineed for bluetooth
     brave # ineed
-    zsh # ineed
     git # ineed
     curl # ineed
     openssl # ineed
@@ -124,9 +109,6 @@
     capitaine-cursors # ineed
     chromium # ineed
     nautilus # ineed
-    gvfs # ineed for nautilus
-    glib # ineed for nautilus
-    fuse3 # ineed for nautilus
     hyprpolkitagent # ineed for nautilus
     gnome-themes-extra # ineed for themes
     util-linux # ineed for calendar
@@ -244,7 +226,6 @@
   # Enable pipewire for audio
   services.pipewire = {
     enable = true;
-    audio.enable = true;
     alsa.enable = true;
     pulse.enable = true;
     jack.enable = true;
@@ -252,8 +233,6 @@
 
   # For input and hardware acceleration
   hardware.graphics.enable = true;
-  services.pulseaudio.enable = false;
-  services.printing.enable = false;
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
@@ -286,25 +265,6 @@
     zlib
     openssl
   ];
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

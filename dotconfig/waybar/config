@@ -1,7 +1,7 @@
 {
     "modules-left": ["hyprland/workspaces", "hyprland/submap"],
     "modules-center": ["clock", "idle_inhibitor"],
-    "modules-right": ["tray", "custom/scratchpad-indicator", "pulseaudio", "temperature", "cpu", "memory", "custom/disk", "custom/brightness", "battery", "custom/power"],
+    "modules-right": ["tray", "pulseaudio", "temperature", "cpu", "memory", "custom/disk", "custom/brightness", "battery", "custom/power"],
    
     "hyprland/workspaces": {
          "disable-scroll": true,
@@ -46,15 +46,6 @@
 
     "hyprland/submap": {
       "format": "⎇ {}"
-    },
-
-    "network": {
-        "format-wifi": "",
-        "format-ethernet": "{ifname} ",
-        "format-disconnected": "",
-	"tooltip-format": "{essid} ({signalStrength}%)",
-        "max-length": 50,
-        "on-click": "alacritty -e 'nmtui'"
     },
 
     "idle_inhibitor": {
@@ -122,14 +113,5 @@
     "custom/power": {
 	"format": " ",
 	"on-click": "shutdown now"
-    },
-    "custom/scratchpad-indicator": {
-        "format-text": "{}hi",
-        "return-type": "json",
-        "interval": 3,
-        "exec": "~/.local/bin/scratchpad-indicator 2> /dev/null",
-        "exec-if": "exit 0",
-        "on-click": "swaymsg 'scratchpad show'",
-        "on-click-right": "swaymsg 'move scratchpad'"
     }
 }
