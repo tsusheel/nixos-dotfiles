@@ -8,7 +8,7 @@ let
   # can still manage their own files and mimeapps.list in ~/.local/share/applications.
   desktopFiles = builtins.filter
     (name: lib.hasSuffix ".desktop" name)
-    (builtins.attrNames (builtins.readDir ./dotlocal/share/applications));
+    (builtins.attrNames (builtins.readDir ./applications));
 in
 {
   home.username = "sushi";
@@ -21,18 +21,18 @@ in
   # and tools that write into these directories (e.g. wallpaper script, lazy.nvim)
   # keep working normally.
   xdg.configFile = {
-    alacritty.source = link "dotconfig/alacritty";
-    hypr.source = link "dotconfig/hypr";
-    imv.source = link "dotconfig/imv";
-    nvim.source = link "dotconfig/nvim";
-    rofi.source = link "dotconfig/rofi";
-    swaync.source = link "dotconfig/swaync";
-    waybar.source = link "dotconfig/waybar";
+    alacritty.source = link "config/alacritty";
+    hypr.source = link "config/hypr";
+    imv.source = link "config/imv";
+    nvim.source = link "config/nvim";
+    rofi.source = link "config/rofi";
+    swaync.source = link "config/swaync";
+    waybar.source = link "config/waybar";
   };
 
   xdg.dataFile = builtins.listToAttrs (map (name: {
     name = "applications/${name}";
-    value.source = link "dotlocal/share/applications/${name}";
+    value.source = link "applications/${name}";
   }) desktopFiles);
 
   # Declarative Git config (matches existing ~/.gitconfig)

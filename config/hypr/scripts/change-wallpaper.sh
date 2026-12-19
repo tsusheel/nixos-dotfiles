@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 
 WALLPAPER_DIR="$HOME/Wallpapers"
-SYMLINK="$HOME/.config/hypr/current-wallpaper"
-INDEX_FILE="$HOME/.config/hypr/.wallpaper-index"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
+SYMLINK="$STATE_DIR/current-wallpaper"
+INDEX_FILE="$STATE_DIR/wallpaper-index"
+
+mkdir -p "$STATE_DIR"
 
 # Load wallpapers in alphabetical order
 mapfile -t WALLPAPERS < <(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" \) | sort)
