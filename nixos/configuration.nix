@@ -114,8 +114,7 @@
     fd # ineed for nvim config
     webcamoid # ineed for web cam
     nodejs_24 # ineed for development
-    direnv # ineed for flake env setup
-    nix-direnv # ineed for flake env setup
+    playerctl # media keys in hyprland
     inetutils # ineed for telnet
     postgresql # ineed for psql
     postman # ineed for postman
@@ -200,7 +199,16 @@
   hardware.bluetooth.powerOnBoot = false;
   services.blueman.enable = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+  };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

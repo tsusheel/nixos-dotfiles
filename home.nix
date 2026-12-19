@@ -14,8 +14,24 @@ in
   home.username = "sushi";
   home.homeDirectory = "/home/sushi";
   home.stateVersion = "25.05";
+  home.sessionPath = [ "$HOME/.local/bin" ];
 
   programs.home-manager.enable = true;
+
+  programs.zsh = {
+    enable = true;
+    oh-my-zsh = {
+      enable = true;
+      theme = "robbyrussell";
+      plugins = [ "git" ];
+    };
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
 
   # Mutable out-of-store symlinks: edits apply immediately without rebuilding
   # and tools that write into these directories (e.g. wallpaper script, lazy.nvim)
@@ -39,7 +55,7 @@ in
   programs.git = {
     enable = true;
     userName = "Sushil Thakur";
-    userEmail = "thesusheelthakur@gmail.com";
+    userEmail = "tsusheel.135@gmail.com";
     extraConfig = {
       "credential \"https://github.com\"".helper = [
         ""
