@@ -173,14 +173,6 @@
     intel-media-driver
   ];
 
-  # Sunshine (pairs with Moonlight on your work laptop)
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true; # required for KMS/Wayland capture
-    openFirewall = false; # accessible over tailscale0 only
-  };
-
   # Keep laptop awake when lid is closed (optional)
   services.logind.lidSwitch = "ignore";
   services.logind.lidSwitchExternalPower = "ignore";

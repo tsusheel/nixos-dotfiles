@@ -4,7 +4,7 @@ let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles";
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 
-  # Symlink each .desktop file individually so apps (e.g. Wispr Flow, Brave)
+  # Symlink each .desktop file individually so apps (e.g. Brave)
   # can still manage their own files and mimeapps.list in ~/.local/share/applications.
   desktopFiles = builtins.filter
     (name: lib.hasSuffix ".desktop" name)
@@ -18,8 +18,8 @@ in
   programs.home-manager.enable = true;
 
   # Mutable out-of-store symlinks: edits apply immediately without rebuilding
-  # and tools that write into these directories (e.g. wallpaper script, lazy.nvim,
-  # Wispr Flow installer) keep working normally.
+  # and tools that write into these directories (e.g. wallpaper script, lazy.nvim)
+  # keep working normally.
   xdg.configFile = {
     alacritty.source = link "dotconfig/alacritty";
     hypr.source = link "dotconfig/hypr";
