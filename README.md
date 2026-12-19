@@ -14,7 +14,7 @@ nixos-dotfiles/
 │   └── hardware-configuration.nix
 ├── config/                    # Out-of-store symlinked into ~/.config/
 │   ├── ghostty/
-│   ├── hypr/                  # Hyprland, hypridle, hyprlock, change-wallpaper.sh
+│   ├── hypr/                  # Hyprland (hosts/ per-machine configs), hypridle, hyprlock, scripts
 │   ├── imv/
 │   ├── nvim/                  # Kickstart-based Neovim config + lazy-lock.json
 │   ├── rofi/
@@ -39,7 +39,11 @@ nixos-dotfiles/
 3. Update user/machine-specific values if needed:
    - Username, home directory, and Git identity in [home.nix](home.nix)
    - User account, timezone/locale, and packages in [nixos/configuration.nix](nixos/configuration.nix)
-   - Monitor names/layout (`eDP-1`, `HDMI-A-1`) in [config/hypr/hyprland.conf](config/hypr/hyprland.conf)
+   - Create a host config under `config/hypr/hosts/<hostname>.conf` (monitors, workspaces, device overrides — see [config/hypr/hosts/nixos.conf](config/hypr/hosts/nixos.conf)) and symlink it:
+     ```bash
+     ln -s hosts/<hostname>.conf ~/nixos-dotfiles/config/hypr/local.conf
+     ```
+     (`config/hypr/local.conf` is gitignored so each machine points to its own file without dirtying git status.)
 
 4. Apply the configuration (enable flakes for the bootstrap command if not already enabled):
    ```bash
